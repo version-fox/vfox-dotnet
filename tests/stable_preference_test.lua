@@ -46,7 +46,8 @@ local INDEX = [[
 {
   "releases-index": [
     { "channel-version": "12.0", "release-type": "sts", "releases.json": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/12.0/releases.json" },
-    { "channel-version": "11.0", "release-type": "sts", "releases.json": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json" }
+    { "channel-version": "11.0", "release-type": "sts", "releases.json": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json" },
+    { "channel-version": "10.0", "release-type": "sts", "releases.json": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json" }
   ]
 }
 ]]
@@ -55,7 +56,8 @@ local bodies = {
     [BASE .. "releases-index.json"] = INDEX,
     [BASE .. "12.0/releases.json"] = channel({ release("12.0.0-preview.1") }),
     -- A preview listed above the stable release of its own channel.
-    [BASE .. "11.0/releases.json"] = channel({ release("11.0.1-rc.1"), release("11.0.0") }),
+    [BASE .. "11.0/releases.json"] = channel({ release("11.0.0-rc.2"), release("11.0.0") }),
+    [BASE .. "10.0/releases.json"] = channel({ release("10.0.5"), release("10.0.0-rc.2") }),
 }
 
 local plugin = test.load({
@@ -75,25 +77,45 @@ local function resolve(version)
 end
 
 -- A partial version takes the newest stable release, not a preview listed above it.
-assert(resolve("11").version == "11.0.0", "11 must not pick the 11.0.1-rc.1 preview")
-assert(resolve("11.0").version == "11.0.0", "11.0 must not pick the 11.0.1-rc.1 preview")
+assert(resolve("11").version == "11.0.0", "11 must not pick the 11.0.0-rc.2 preview")
+assert(resolve("11.0").version == "11.0.0", "11.0 must not pick the 11.0.0-rc.2 preview")
 assert(resolve("11-runtime").version == "11.0.0-runtime", "the runtime variant follows the same rule")
 
 -- An exact version still installs a preview.
-assert(resolve("11.0.1-rc.1").version == "11.0.1-rc.1", "an exact preview must still resolve")
+assert(resolve("11.0.0-rc.2").version == "11.0.0-rc.2", "an exact preview must still resolve")
 
 -- A channel with no stable release yet resolves to its newest preview.
 assert(resolve("12").version == "12.0.0-preview.1", "12 has only previews")
 assert(resolve("12.0").version == "12.0.0-preview.1", "12.0 has only previews")
 
 -- latest skips every preview while a stable release is listed.
-assert(resolve("latest").version == "11.0.0", "latest must skip the 12.0 and 11.0.1 previews")
+assert(resolve("latest").version == "11.0.0", "latest must skip the 12.0 and 11.0.0-rc.2 previews")
 
 local available = plugin:Available({})
+local expected = {
+    "11.0.0",
+    "11.0.0-runtime",
+    "11.0.0-aspnetcore",
+    "10.0.5",
+    "10.0.5-runtime",
+    "10.0.5-aspnetcore",
+    "12.0.0-preview.1",
+    "12.0.0-preview.1-runtime",
+    "12.0.0-preview.1-aspnetcore",
+    "11.0.0-rc.2",
+    "11.0.0-rc.2-runtime",
+    "11.0.0-rc.2-aspnetcore",
+    "10.0.0-rc.2",
+    "10.0.0-rc.2-runtime",
+    "10.0.0-rc.2-aspnetcore",
+}
+assert(#available == #expected, "every stable and preview variant must remain available")
+for index, version in ipairs(expected) do
+    assert(
+        available[index].version == version,
+        "entry " .. index .. ": expected " .. version .. ", got " .. tostring(available[index].version)
+    )
+end
 assert(available[1].version == resolve("latest").version, "the CLI selects the first Available version")
-assert(available[2].version == "11.0.0-runtime")
-assert(available[3].version == "11.0.0-aspnetcore")
-assert(available[4].version == "12.0.0-preview.1")
-assert(#available == 9, "preview variants must remain available")
 
 print("PASS: partial versions and latest prefer the newest stable release")

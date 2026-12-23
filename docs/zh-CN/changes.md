@@ -4,6 +4,10 @@
 
 记录每个版本中用户可感知的变化。拉取请求列表见 GitHub 的发布页面。
 
+## Unreleased
+
+- `vfox search dotnet` 将所有稳定版本及其变体列在预览版本之前，使默认安装与 `latest` 保持一致。显式指定版本时仍可安装预览版。
+
 ## 0.3.7 (2026-11-19)
 
 - `vfox link --detect dotnet` 现在会找到 `dotnet-install.ps1` 默认安装的 SDK，位于 Windows 的 `%LocalAppData%\Microsoft\dotnet`。
