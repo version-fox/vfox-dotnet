@@ -55,8 +55,13 @@ local INDEX = [[
 local bodies = {
     [BASE .. "releases-index.json"] = INDEX,
     [BASE .. "12.0/releases.json"] = channel({ release("12.0.0-preview.1") }),
-    -- A preview listed above the stable release of its own channel.
-    [BASE .. "11.0/releases.json"] = channel({ release("11.0.0-rc.2"), release("11.0.0") }),
+    -- Previews surround the stable release, so moving only that release to the
+    -- front cannot put the older channel's stable release ahead of every preview.
+    [BASE .. "11.0/releases.json"] = channel({
+        release("11.0.1-rc.1"),
+        release("11.0.0"),
+        release("11.0.0-rc.2"),
+    }),
     [BASE .. "10.0/releases.json"] = channel({ release("10.0.5"), release("10.0.0-rc.2") }),
 }
 
@@ -102,6 +107,9 @@ local expected = {
     "12.0.0-preview.1",
     "12.0.0-preview.1-runtime",
     "12.0.0-preview.1-aspnetcore",
+    "11.0.1-rc.1",
+    "11.0.1-rc.1-runtime",
+    "11.0.1-rc.1-aspnetcore",
     "11.0.0-rc.2",
     "11.0.0-rc.2-runtime",
     "11.0.0-rc.2-aspnetcore",
