@@ -51,5 +51,5 @@ vfox link dotnet@10.0.15 /opt/dotnet
 vfox use dotnet@10.0.15
 ```
 
-`vfox use --force dotnet@10.0.15` is not needed unless the version is already
-linked to a different directory; use `vfox link --force` for that.
+Use `vfox link --force` if the version is already linked to a different
+directory.
