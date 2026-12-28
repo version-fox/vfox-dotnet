@@ -5,6 +5,10 @@
 What changed in each release, as a user notices it. GitHub's release pages list
 the pull requests.
 
+## Unreleased
+
+- `vfox search dotnet` lists all stable releases and their variants before previews, so the default install agrees with `latest`. Preview versions remain available when requested explicitly.
+
 ## 0.3.7 (2026-11-19)
 
 - `vfox link --detect dotnet` now finds the SDK that `dotnet-install.ps1` installs by default, in `%LocalAppData%\Microsoft\dotnet` on Windows.

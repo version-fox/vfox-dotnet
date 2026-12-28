@@ -362,6 +362,20 @@ local function isPreview(baseVersion)
     return string.find(baseVersion, "-", 1, true) ~= nil
 end
 
+--- List stable builds first so the CLI can use the first entry for "latest".
+function util:availableStableFirst()
+    local stable, previews = {}, {}
+    for _, info in ipairs(self:getAvailableByUserVersion(nil)) do
+        local baseVersion = self:splitVariant(info.version)
+        local releases = isPreview(baseVersion) and previews or stable
+        releases[#releases + 1] = info
+    end
+    for _, info in ipairs(previews) do
+        stable[#stable + 1] = info
+    end
+    return stable
+end
+
 --- Pick the newest stable release from a list ordered newest first. When the list
 --- holds only previews, its first entry is returned, so a channel that has no
 --- stable release yet still resolves to its newest preview.
