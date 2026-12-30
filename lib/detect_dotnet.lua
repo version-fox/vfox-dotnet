@@ -204,6 +204,7 @@ function detect.candidate_roots()
         add(child(userprofile, ".dotnet"), "installed by dotnet-install.sh")
         add(child(userprofile, "scoop", "apps"), "installed by Scoop", 2)
         add(child(userprofile, ".asdf", "installs", "dotnet"), "installed by asdf", 1)
+        add(child(localappdata, "mise", "installs", "dotnet"), "installed by mise", 1)
         add(child(userprofile, ".local", "share", "mise", "installs", "dotnet"), "installed by mise", 1)
         add(dotnet_root, "pointed to by DOTNET_ROOT or DOTNET_HOME")
         return roots

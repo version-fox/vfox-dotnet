@@ -79,17 +79,18 @@ local function add_sdk(home, runtime)
     end
 end
 
--- A system install, the dotnet-install.sh home, the dotnet-install.ps1 home
--- and a Scoop app are all found; Scoop keeps builds two levels down. Each
--- carries a different version so none is dropped as a duplicate.
+-- Scoop keeps builds two levels down and mise keeps them one level down.
+-- Each install carries a different version so none is dropped as a duplicate.
 add_sdk("C:\\Program Files\\dotnet", "8.0.34")
 add_sdk("C:\\Users\\test\\.dotnet", "6.0.36")
 add_sdk("C:\\Users\\test\\AppData\\Local\\Microsoft\\dotnet", "7.0.20")
 add_sdk("C:\\Users\\test\\scoop\\apps\\dotnet-sdk\\current", "9.0.5")
 add_child("C:/Users/test/scoop/apps", "dotnet-sdk")
+local mise_home = "C:\\Users\\test\\AppData\\Local\\mise\\installs\\dotnet\\10.0.15"
+add_sdk(mise_home, "10.0.15")
 
 local found = plugin:Detect({})
-assert(#found == 4, "expected 4 SDKs, got " .. #found)
+assert(#found == 5, "expected 5 SDKs, got " .. #found)
 local by_note = {}
 for _, item in ipairs(found) do
     by_note[item.note] = item
@@ -101,6 +102,7 @@ assert(
     "dotnet-install.ps1 home"
 )
 assert(by_note["installed by Scoop"].path == "C:\\Users\\test\\scoop\\apps\\dotnet-sdk\\current", "Scoop app")
-assert(found[1].version == "9.0.5", "newest SDK first")
+assert(by_note["installed by mise"].path == mise_home, "mise SDK under LocalAppData")
+assert(found[1].version == "10.0.15", "newest SDK first")
 
-print("PASS: 4 Windows detection cases")
+print("PASS: 5 Windows detection cases")
