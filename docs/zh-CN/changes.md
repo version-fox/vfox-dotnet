@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- Windows 现在会选择 ZIP 包，避免 vfox 1.1.1 解压 .NET 11 的 tar.gz 包时遗漏 SDK 文件。如果已安装的 SDK 缺少文件，请先更新插件，再用相同的发行版本号依次运行 `vfox uninstall dotnet@<version>` 和 `vfox install dotnet@<version>`。
 - `vfox search dotnet` 将所有稳定版本及其变体列在预览版本之前，使默认安装与 `latest` 保持一致。显式指定版本时仍可安装预览版。
 
 ## 0.3.7 (2026-11-19)

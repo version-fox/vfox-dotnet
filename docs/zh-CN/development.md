@@ -27,8 +27,8 @@
 `Available` 读取[发布索引](https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json)，
 再读取每个通道的 `releases.json`。对每个发布版本和每个发行版变体，它会选择与当前平台 RID 匹配、
 文件名以变体的包名开头（`dotnet-sdk-`、`dotnet-runtime-`、`aspnetcore-runtime-`，以及 .NET Core 2.0 的
-ASP.NET Core Runtime 所用的 `dotnet-hosting-`）、且 URL 以
-`.tar.gz` 或 `.zip` 结尾的 *Binaries* 文件，并记录随发布提供的 SHA-512 作为 `sha512`。文件名决定选择
+ASP.NET Core Runtime 所用的 `dotnet-hosting-`）、且 URL 在 Windows 上以 `.zip` 结尾、
+在 Linux 和 macOS 上以 `.tar.gz` 结尾的 *Binaries* 文件，并记录随发布提供的 SHA-512 作为 `sha512`。文件名决定选择
 哪个文件：.NET 10 及更高版本的 `runtime` 组件还会在运行时之前列出 apphost 包。安装程序和 ASP.NET
 composite 压缩包会被忽略，没有 SHA-512 的压缩包也会被忽略，因为 vfox 会在不校验的情况下安装它。
 变体包括 SDK（无后缀）、`-runtime` 和

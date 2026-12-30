@@ -209,12 +209,14 @@ local function findAsset(files, rid, archives)
     if type(files) ~= "table" then
         return nil
     end
+    -- .NET 11 lists Windows tarballs first. vfox 1.1.1 skips their SDK hard links.
+    local suffix = strings.has_prefix(rid, "win-") and ".zip" or ".tar.gz"
     for _, archive in ipairs(archives) do
         for _, file in ipairs(files) do
             if
                 file.rid == rid
                 and strings.has_prefix(fileName(file.url), archive)
-                and (strings.has_suffix(file.url, ".tar.gz") or strings.has_suffix(file.url, ".zip"))
+                and strings.has_suffix(file.url, suffix)
                 and not string.find(file.url, "-composite-", 1, true)
                 and type(file.hash) == "string"
                 and file.hash ~= ""

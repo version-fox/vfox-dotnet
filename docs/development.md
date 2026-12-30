@@ -30,8 +30,9 @@ then every channel's `releases.json`. For each release and each distribution
 variant it picks the *Binaries* file whose RID matches the current platform,
 whose name starts with the variant's package name (`dotnet-sdk-`,
 `dotnet-runtime-`, `aspnetcore-runtime-` or, for the ASP.NET Core Runtime of
-.NET Core 2.0, `dotnet-hosting-`) and whose URL ends in `.tar.gz` or `.zip`, and
-records the published SHA-512 as `sha512`. The name is what selects the file:
+.NET Core 2.0, `dotnet-hosting-`) and whose URL ends in `.zip` on Windows
+or `.tar.gz` on Linux and macOS. It records the published SHA-512 as `sha512`.
+The name is what selects the file:
 the `runtime` component of .NET 10 and later also lists the apphost pack, before
 the runtime. Installers and composite ASP.NET archives are ignored, and so is an
 archive without a published SHA-512, because vfox would install it unchecked.
