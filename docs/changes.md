@@ -7,6 +7,7 @@ the pull requests.
 
 ## Unreleased
 
+- Windows installs use the ZIP even when .NET 11 lists a tarball first. If a .NET 11 SDK installed with vfox 1.1.1 is missing files, update the plugin, run `vfox uninstall dotnet@<version>` and then `vfox install dotnet@<version>` with the same release version.
 - `vfox search dotnet` lists all stable releases and their variants before previews, so the default install agrees with `latest`. Preview versions remain available when requested explicitly.
 
 ## 0.3.7 (2026-11-19)
