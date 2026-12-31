@@ -421,6 +421,16 @@ function util:resolveVersion(userVersion)
             matches[#matches + 1] = info
         end
     end
+
+    -- Microsoft lists five SDK-only 2.1 releases in the 2.0 channel. Check
+    -- only that channel for an exact match when the full SDK version is missing.
+    if #matches == 0 and userVersion:match("^2%.1%.%d+$") then
+        for _, info in ipairs(util:getAvailableByUserVersion("2.0")) do
+            if info.version == userVersion then
+                return info
+            end
+        end
+    end
     return newestStable(matches)
 end
 
