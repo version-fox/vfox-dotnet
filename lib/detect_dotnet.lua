@@ -224,6 +224,7 @@ function detect.candidate_roots()
     -- installs too, so it is a system SDK whoever installed it.
     add("/usr/share/dotnet", "system SDK")
     add("/usr/lib/dotnet", "system SDK")
+    add("/usr/lib64/dotnet", "system SDK")
     add("/usr/local/share/dotnet", "system SDK")
     add("/usr/local/dotnet", "system SDK")
     add("/opt/dotnet", "system SDK")

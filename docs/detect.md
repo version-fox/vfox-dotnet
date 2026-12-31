@@ -19,7 +19,7 @@ where it is.
 
 ## What it finds
 
-- System locations: `/usr/share/dotnet`, `/usr/lib/dotnet`, `/usr/local/share/dotnet`, `/usr/local/dotnet`, `/opt/dotnet`, `/opt/microsoft/dotnet` on Linux and macOS; `%ProgramFiles%\dotnet` and `%ProgramFiles(x86)%\dotnet` on Windows, where winget, Chocolatey and the vendor installers land too. `/usr/local/share/dotnet` is also where Homebrew's `dotnet-sdk` cask installs Microsoft's package.
+- System locations: `/usr/share/dotnet`, `/usr/lib/dotnet`, `/usr/lib64/dotnet`, `/usr/local/share/dotnet`, `/usr/local/dotnet`, `/opt/dotnet`, `/opt/microsoft/dotnet` on Linux and macOS; `%ProgramFiles%\dotnet` and `%ProgramFiles(x86)%\dotnet` on Windows, where winget, Chocolatey and the vendor installers land too. `/usr/local/share/dotnet` is also where Homebrew's `dotnet-sdk` cask installs Microsoft's package.
 - `~/.dotnet`, the default directory of `dotnet-install.sh`, and on Linux and macOS `~/.local/share/dotnet`.
 - `%LocalAppData%\Microsoft\dotnet` on Windows, the default directory of `dotnet-install.ps1`.
 - Homebrew: the SDK of the `dotnet` and `dotnet@<major>` formulae, in `opt/dotnet/libexec` or `opt/dotnet@<major>/libexec` under `$HOMEBREW_PREFIX`, `/opt/homebrew`, `/usr/local` or `/home/linuxbrew/.linuxbrew`.

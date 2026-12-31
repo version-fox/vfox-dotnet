@@ -7,6 +7,7 @@ the pull requests.
 
 ## Unreleased
 
+- `vfox link --detect dotnet` now finds SDKs installed by `dnf` in `/usr/lib64/dotnet` on Fedora and AlmaLinux.
 - `vfox link --detect dotnet` now finds SDKs under `%LocalAppData%\mise\installs\dotnet` on Windows. It links full mise version directories such as `10.0.100`, so changing mise's default SDK leaves the linked version in place.
 - Windows installs use the ZIP even when .NET 11 lists a tarball first. If a .NET 11 SDK installed with vfox 1.1.1 is missing files, update the plugin, run `vfox uninstall dotnet@<version>` and then `vfox install dotnet@<version>` with the same release version.
 - `vfox search dotnet` lists all stable releases and their variants before previews, so the default install agrees with `latest`. Preview versions remain available when requested explicitly.
