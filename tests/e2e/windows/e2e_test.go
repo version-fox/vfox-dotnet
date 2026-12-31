@@ -194,8 +194,8 @@ func verifyToolchain(t *testing.T, ctx context.Context, ctr tc.Container, versio
 	t.Logf("PASS dotnet --version = %s; DOTNET_ROOT = %s", actual, strings.TrimSpace(root))
 }
 
-// verifyDetect links a synthetic SDK under ~/.dotnet and checks that vfox
-// lists it. The SDK installed earlier lives under .vfox and is excluded.
+// verifyDetect links synthetic SDKs under ~/.dotnet and mise. The SDK
+// installed earlier lives under .vfox and is excluded.
 func verifyDetect(t *testing.T, ctx context.Context, ctr tc.Container) {
 	t.Helper()
 	const script = `
@@ -203,6 +203,15 @@ $fake = Join-Path $env:USERPROFILE '.dotnet'
 New-Item -ItemType Directory -Force -Path (Join-Path $fake 'sdk\6.0.428') | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $fake 'shared\Microsoft.NETCore.App\6.0.36') | Out-Null
 New-Item -ItemType File -Force -Path (Join-Path $fake 'dotnet.exe') | Out-Null
+
+$mise = Join-Path $env:LOCALAPPDATA 'mise\installs\dotnet'
+$sdk = Join-Path $mise '10.0.100'
+New-Item -ItemType Directory -Force -Path (Join-Path $sdk 'sdk\10.0.100') | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $sdk 'shared\Microsoft.NETCore.App\10.0.0') | Out-Null
+New-Item -ItemType File -Path (Join-Path $sdk 'dotnet.exe') | Out-Null
+foreach ($alias in '10', '10.0', 'global', 'latest') {
+    New-Item -ItemType Junction -Path (Join-Path $mise $alias) -Target $sdk | Out-Null
+}
 `
 	execOK(ctx, t, ctr, script)
 	out := execOK(ctx, t, ctr, activated("vfox link --detect -y dotnet"))
@@ -213,5 +222,8 @@ New-Item -ItemType File -Force -Path (Join-Path $fake 'dotnet.exe') | Out-Null
 	if !strings.Contains(out, "linked") || !strings.Contains(out, ".dotnet") {
 		t.Fatalf("the linked SDK is not listed\n--- output ---\n%s", out)
 	}
-	t.Log("PASS vfox link --detect found and linked a system SDK")
+	if !strings.Contains(out, "mise\\installs\\dotnet\\10.0.100") {
+		t.Fatalf("expected the full mise SDK path in vfox list dotnet\n--- output ---\n%s", out)
+	}
+	t.Log("PASS vfox link --detect linked the system SDK and the full mise SDK path")
 }

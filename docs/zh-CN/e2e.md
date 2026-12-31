@@ -46,6 +46,8 @@ tests/e2e/
    `dotnet --version` 与请求的主次版本号一致，且 `dotnet --list-sdks` 列出了该 SDK。
 8. 在 `Detect` 钩子会扫描的位置创建一个模拟的 SDK 主目录（Linux 为 `/opt/dotnet`，Windows 为 `~/.dotnet`），
    运行 `vfox link --detect -y dotnet`，然后验证链接的版本出现在 `vfox list dotnet` 中（Linux 上还可正常使用）。
+   Windows 上还会验证，当 `10`、`10.0`、`global` 和 `latest` 这四个目录联接都指向同一个 SDK 时，
+   vfox 会链接到 mise 下以完整版本号命名的 SDK 目录。
    这会在真实 vfox 进程中验证 `Detect` 钩子；第 5 步安装的 SDK 位于 `.vfox` 下，会被刻意排除在检测之外。
 
 所有涉及网络调用都经过 `common.Retry`（默认三次，10s/20s 退避），因为临时容器中的下载和进程调用

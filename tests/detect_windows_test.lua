@@ -68,10 +68,10 @@ local function add_child(path, name)
     dirs[norm(path)][#dirs[norm(path)] + 1] = name
 end
 
-local function add_sdk(home, runtime)
+local function add_sdk(home, runtime, sdk)
     home = norm(home):gsub("/+$", "")
     files[home .. "/dotnet.exe"] = "binary"
-    dirs[home .. "/sdk"] = { "8.0.428" }
+    dirs[home .. "/sdk"] = { sdk or "8.0.428" }
     dirs[home .. "/shared/Microsoft.NETCore.App"] = { runtime }
     local parent, base = home:match("^(.*)/([^/]+)$")
     if parent and parent ~= "" then
@@ -79,9 +79,8 @@ local function add_sdk(home, runtime)
     end
 end
 
--- A system install, the dotnet-install.sh home, the dotnet-install.ps1 home
--- and a Scoop app are all found; Scoop keeps builds two levels down. Each
--- carries a different version so none is dropped as a duplicate.
+-- Scoop keeps builds two levels down.
+-- Each install carries a different version so none is dropped as a duplicate.
 add_sdk("C:\\Program Files\\dotnet", "8.0.34")
 add_sdk("C:\\Users\\test\\.dotnet", "6.0.36")
 add_sdk("C:\\Users\\test\\AppData\\Local\\Microsoft\\dotnet", "7.0.20")
@@ -103,4 +102,26 @@ assert(
 assert(by_note["installed by Scoop"].path == "C:\\Users\\test\\scoop\\apps\\dotnet-sdk\\current", "Scoop app")
 assert(found[1].version == "9.0.5", "newest SDK first")
 
-print("PASS: 4 Windows detection cases")
+-- Each mise junction exposes the same files as the SDK it currently targets.
+-- The shorter names sort first, but must never become the linked path.
+for _, root in ipairs({
+    "C:\\Users\\test\\AppData\\Local\\mise\\installs\\dotnet",
+    "C:\\Users\\test\\.local\\share\\mise\\installs\\dotnet",
+}) do
+    files, dirs = {}, {}
+    for _, alias in ipairs({ "10", "10.0", "global", "latest" }) do
+        add_sdk(root .. "\\" .. alias, "10.0.0", "10.0.100")
+    end
+    local home = root .. "\\10.0.100"
+    add_sdk(home, "10.0.0", "10.0.100")
+    found = plugin:Detect({})
+    assert(#found == 1 and found[1].version == "10.0.0", "mise runtime version under " .. root)
+    assert(found[1].path == home, "expected " .. home .. ", got " .. found[1].path)
+    assert(found[1].note == "installed by mise", "mise note")
+
+    -- Even aliases that sort after the version must be skipped.
+    dirs[norm(root)] = { "global", "latest" }
+    assert(#plugin:Detect({}) == 0, "mise aliases under " .. root)
+end
+
+print("PASS: 6 Windows detection cases")

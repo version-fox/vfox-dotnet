@@ -171,6 +171,16 @@ function detect.candidate_roots()
             table.insert(roots, { path = path, note = note, levels = levels or 0 })
         end
     end
+    -- mise's aliases (10, 10.0, global, latest) can move to another SDK.
+    -- Only offer full versions, including prereleases, before deduplication.
+    local function add_mise(path)
+        for _, dir in ipairs(detect.list_children(path)) do
+            local name = dir:match("([^/\\]+)$") or ""
+            if name:match("^%d+%.%d+%.%d+$") or name:match("^%d+%.%d+%.%d+%-%w[%w.%-]*$") then
+                add(dir, "installed by mise")
+            end
+        end
+    end
     local function child(base, ...)
         if base == "" then
             return ""
@@ -204,7 +214,8 @@ function detect.candidate_roots()
         add(child(userprofile, ".dotnet"), "installed by dotnet-install.sh")
         add(child(userprofile, "scoop", "apps"), "installed by Scoop", 2)
         add(child(userprofile, ".asdf", "installs", "dotnet"), "installed by asdf", 1)
-        add(child(userprofile, ".local", "share", "mise", "installs", "dotnet"), "installed by mise", 1)
+        add_mise(child(localappdata, "mise", "installs", "dotnet"))
+        add_mise(child(userprofile, ".local", "share", "mise", "installs", "dotnet"))
         add(dotnet_root, "pointed to by DOTNET_ROOT or DOTNET_HOME")
         return roots
     end
@@ -235,8 +246,8 @@ function detect.candidate_roots()
         end
     end
     add(child(home, ".asdf", "installs", "dotnet"), "installed by asdf", 1)
-    add(child(home, ".local", "share", "mise", "installs", "dotnet"), "installed by mise", 1)
-    add(child(home, ".mise", "installs", "dotnet"), "installed by mise", 1)
+    add_mise(child(home, ".local", "share", "mise", "installs", "dotnet"))
+    add_mise(child(home, ".mise", "installs", "dotnet"))
     add("/opt/hostedtoolcache/dotnet", "CI runner tool cache", 2)
     add(child(home, ".local", "share", "dotnet"), "user data directory")
     add(dotnet_root, "pointed to by DOTNET_ROOT or DOTNET_HOME")
