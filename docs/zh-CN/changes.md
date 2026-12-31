@@ -10,6 +10,7 @@
 - `vfox link --detect dotnet` 现在会在 Windows 的 `%LocalAppData%\mise\installs\dotnet` 下查找 SDK。vfox 会链接到以完整版本号命名的 mise 目录（如 `10.0.100`），切换 mise 的默认 SDK 后，已链接的版本保持不变。
 - Windows 现在会选择 ZIP 包，避免 vfox 1.1.1 解压 .NET 11 的 tar.gz 包时遗漏 SDK 文件。如果已安装的 SDK 缺少文件，请先更新插件，再用相同的发行版本号依次运行 `vfox uninstall dotnet@<version>` 和 `vfox install dotnet@<version>`。
 - `vfox search dotnet` 将所有稳定版本及其变体列在预览版本之前，使默认安装与 `latest` 保持一致。显式指定版本时仍可安装预览版。
+- `vfox install` 现在能找到微软在 2.0 通道中列出的五个仅包含 SDK 的 2.1 版本（`2.1.100`、`2.1.102`、`2.1.103`、`2.1.104` 和 `2.1.201`）。
 
 ## 0.3.7 (2026-11-19)
 

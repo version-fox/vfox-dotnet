@@ -11,6 +11,7 @@ the pull requests.
 - `vfox link --detect dotnet` now finds SDKs under `%LocalAppData%\mise\installs\dotnet` on Windows. It links full mise version directories such as `10.0.100`, so changing mise's default SDK leaves the linked version in place.
 - Windows installs use the ZIP even when .NET 11 lists a tarball first. If a .NET 11 SDK installed with vfox 1.1.1 is missing files, update the plugin, run `vfox uninstall dotnet@<version>` and then `vfox install dotnet@<version>` with the same release version.
 - `vfox search dotnet` lists all stable releases and their variants before previews, so the default install agrees with `latest`. Preview versions remain available when requested explicitly.
+- `vfox install` now finds the five SDK-only releases that Microsoft lists in the 2.0 channel under 2.1 version numbers (`2.1.100`, `2.1.102`, `2.1.103`, `2.1.104` and `2.1.201`).
 
 ## 0.3.7 (2026-11-19)
 

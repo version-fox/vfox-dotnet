@@ -41,12 +41,14 @@ the `sdk`, `runtime` and `aspnetcore-runtime` components of the release metadata
 vfox searches that list.
 
 `PreInstall` strips a known variant suffix, parses the remaining version into a
-channel (`10` → `10`, `10.0` → `10.0`, `10.0.15` → `10.0`), fetches only the channels it
+channel (`10` → `10`, `10.0` → `10.0`, `10.0.15` → `10.0`), fetches the channels it
 names and only that variant, and resolves an exact version first, then a partial
 version on component boundaries (`10.0.3` does not match `10.0.15`), taking the
 newest stable release among the matches. A bare major names every channel of that
 major: `2` fetches 2.0, 2.1 and 2.2, sorted newest first because the index lists
-2.1 before 2.2. The `addition` field carries the component version and label.
+2.1 before 2.2. If a full SDK version such as `2.1.201` has no match in 2.1,
+`PreInstall` checks 2.0 for that exact release version because Microsoft lists
+five SDK-only 2.1 releases there. The `addition` field carries the component version and label.
 vfox verifies the checksum before unpacking.
 
 `resolveVersion` also maps `latest` and an empty version to the newest stable
