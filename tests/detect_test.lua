@@ -152,12 +152,21 @@ check(found[2].note, "installed by dotnet-install.sh", "dotnet-install.sh note")
 -- asdf and mise keep one directory per version beneath their roots.
 reset()
 add_sdk("/home/test/.asdf/installs/dotnet/9.0.100", { "9.0.100" }, { "9.0.5" })
+add_sdk("/home/test/.local/share/mise/installs/dotnet/8", { "8.0.411" }, { "8.0.35" })
 add_sdk("/home/test/.local/share/mise/installs/dotnet/8.0.411", { "8.0.411" }, { "8.0.35" })
 found = plugin:Detect({})
 check(#found, 2, "asdf and mise SDKs")
 check(found[1].version, "9.0.5", "asdf version")
 check(found[1].note, "installed by asdf", "asdf note")
 check(found[2].note, "installed by mise", "mise note")
+check(found[2].path, "/home/test/.local/share/mise/installs/dotnet/8.0.411", "mise full version")
+
+reset()
+local preview = "/home/test/.mise/installs/dotnet/10.0.100-rc.1.25451.107"
+add_sdk(preview, { "10.0.100-rc.1.25451.107" }, { "10.0.0-rc.1" })
+add_sdk("/home/test/.mise/installs/dotnet/10.0", { "10.0.100-rc.1.25451.107" }, { "10.0.0-rc.1" })
+found = plugin:Detect({})
+check(found[1].path, preview, "mise full prerelease version")
 
 -- ~/.local/share/dotnet is scanned, but dotnet-install.sh does not default to
 -- it, so its note names only the directory.

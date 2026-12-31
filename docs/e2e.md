@@ -56,7 +56,9 @@ Both suites follow the same steps (step 4 runs in the Linux suite only):
 8. Create a synthetic SDK home where the `Detect` hook looks (`/opt/dotnet` on
    Linux, `~/.dotnet` on Windows) and run `vfox link --detect -y dotnet`, then
    verify the linked version appears in `vfox list dotnet` (and can be used on
-   Linux). This exercises the `Detect` hook with a real vfox process; the SDK
+   Linux). On Windows, also check that vfox links the full mise SDK directory
+   even when junctions named `10`, `10.0`, `global` and `latest` point to it.
+   This exercises the `Detect` hook with a real vfox process; the SDK
    installed in step 5 lives under `.vfox` and is deliberately excluded from
    detection.
 
