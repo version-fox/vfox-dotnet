@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- 存在 `nethost.h` 时，`vfox include-path dotnet` 和 `vfox lib-path dotnet` 现在会打印 SDK 的原生托管目录。仅运行时安装不报告目录（[#50](https://github.com/version-fox/vfox-dotnet/issues/50)）。
 - `vfox link --detect dotnet` 现在会找到 Fedora 和 AlmaLinux 上由 `dnf` 安装到 `/usr/lib64/dotnet` 的 SDK。
 - `vfox link --detect dotnet` 现在会在 Windows 的 `%LocalAppData%\mise\installs\dotnet` 下查找 SDK。vfox 会链接到以完整版本号命名的 mise 目录（如 `10.0.100`），切换 mise 的默认 SDK 后，已链接的版本保持不变。
 - Windows 现在会选择 ZIP 包，避免 vfox 1.1.1 解压 .NET 11 的 tar.gz 包时遗漏 SDK 文件。如果已安装的 SDK 缺少文件，请先更新插件，再用相同的发行版本号依次运行 `vfox uninstall dotnet@<version>` 和 `vfox install dotnet@<version>`。

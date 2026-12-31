@@ -7,6 +7,7 @@ the pull requests.
 
 ## Unreleased
 
+- `vfox include-path dotnet` and `vfox lib-path dotnet` now print the SDK's native hosting folder when `nethost.h` is present. Runtime-only installs report nothing ([#50](https://github.com/version-fox/vfox-dotnet/issues/50)).
 - `vfox link --detect dotnet` now finds SDKs installed by `dnf` in `/usr/lib64/dotnet` on Fedora and AlmaLinux.
 - `vfox link --detect dotnet` now finds SDKs under `%LocalAppData%\mise\installs\dotnet` on Windows. It links full mise version directories such as `10.0.100`, so changing mise's default SDK leaves the linked version in place.
 - Windows installs use the ZIP even when .NET 11 lists a tarball first. If a .NET 11 SDK installed with vfox 1.1.1 is missing files, update the plugin, run `vfox uninstall dotnet@<version>` and then `vfox install dotnet@<version>` with the same release version.
