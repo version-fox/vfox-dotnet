@@ -135,6 +135,15 @@ check(found[1].version, "8.0.34", "system SDK version")
 check(found[1].path, "/usr/share/dotnet", "system SDK path")
 check(found[1].note, "system SDK", "system SDK note")
 
+-- Fedora and AlmaLinux install the SDK under lib64.
+reset()
+add_sdk("/usr/lib64/dotnet", { "10.0.405" }, { "10.0.15", "10.0.16" })
+found = plugin:Detect({})
+check(#found, 1, "one lib64 SDK")
+check(found[1].version, "10.0.16", "lib64 SDK version")
+check(found[1].path, "/usr/lib64/dotnet", "lib64 SDK path")
+check(found[1].note, "system SDK", "lib64 SDK note")
+
 -- dotnet-install.sh's default home and DOTNET_ROOT are both scanned; the
 -- duplicate of 8.0.34 is dropped, keeping the first path in version-then-path
 -- order, and results are sorted newest first.

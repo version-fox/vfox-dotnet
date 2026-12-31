@@ -16,7 +16,7 @@ vfox 会列出插件找到的 SDK，并让你选择要纳入哪一个。`vfox li
 
 ## 能找到哪些
 
-- 系统目录：Linux 和 macOS 上的 `/usr/share/dotnet`、`/usr/lib/dotnet`、`/usr/local/share/dotnet`、`/usr/local/dotnet`、`/opt/dotnet`、`/opt/microsoft/dotnet`；Windows 上的 `%ProgramFiles%\dotnet` 和 `%ProgramFiles(x86)%\dotnet`，winget、Chocolatey 和厂商安装程序也装在这里。`/usr/local/share/dotnet` 也是 Homebrew 的 `dotnet-sdk` cask 安装微软安装包的位置。
+- 系统目录：Linux 和 macOS 上的 `/usr/share/dotnet`、`/usr/lib/dotnet`、`/usr/lib64/dotnet`、`/usr/local/share/dotnet`、`/usr/local/dotnet`、`/opt/dotnet`、`/opt/microsoft/dotnet`；Windows 上的 `%ProgramFiles%\dotnet` 和 `%ProgramFiles(x86)%\dotnet`，winget、Chocolatey 和厂商安装程序也装在这里。`/usr/local/share/dotnet` 也是 Homebrew 的 `dotnet-sdk` cask 安装微软安装包的位置。
 - `~/.dotnet`，即 `dotnet-install.sh` 的默认目录；Linux 和 macOS 上还有 `~/.local/share/dotnet`。
 - `%LocalAppData%\Microsoft\dotnet`，Windows 上 `dotnet-install.ps1` 的默认目录。
 - Homebrew：`dotnet` 和 `dotnet@<主版本>` formula 安装的 SDK，位于 `$HOMEBREW_PREFIX`、`/opt/homebrew`、`/usr/local` 或 `/home/linuxbrew/.linuxbrew` 下的 `opt/dotnet/libexec` 或 `opt/dotnet@<主版本>/libexec`。
