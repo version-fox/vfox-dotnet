@@ -57,6 +57,11 @@ vfox 的操作系统和架构会映射为 .NET 运行时标识符（RID），例
 `win-x64`，并安装对应的二进制压缩包：Linux 和 macOS 上是 `.tar.gz`，Windows 上是 `.zip`。
 参见[版本与名称](docs/zh-CN/versions.md#平台)。
 
+## 原生托管文件（未发布）
+
+存在 `nethost.h` 时，`vfox include-path dotnet` 和 `vfox lib-path dotnet` 会打印 SDK 的
+`packs/Microsoft.NETCore.App.Host.<rid>/<version>/runtimes/<rid>/native` 目录。仅运行时安装不报告目录。
+
 ## 文档
 
 **使用插件**

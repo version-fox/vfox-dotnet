@@ -63,6 +63,12 @@ as `linux-x64`, `osx-arm64` or `win-x64`, and the matching binaries archive is
 installed — `.tar.gz` on Linux and macOS, `.zip` on Windows. See
 [versions and names](docs/versions.md#platforms).
 
+## Native hosting files (Unreleased)
+
+`vfox include-path dotnet` and `vfox lib-path dotnet` print the SDK's
+`packs/Microsoft.NETCore.App.Host.<rid>/<version>/runtimes/<rid>/native`
+folder when `nethost.h` is present. Runtime-only installs report nothing.
+
 ## Documentation
 
 **Using the plugin**
